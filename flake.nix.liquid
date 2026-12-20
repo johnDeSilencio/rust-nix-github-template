@@ -84,6 +84,9 @@
             # For embedding build-related metadata into Rust binaries
             pkgs.cargo-auditable
 
+            # Check Cargo.lock and auditable Rust binaries for CVEs
+            pkgs.cargo-audit
+
             # For generating CycloneDX SBOMs from Cargo.lock files
             pkgs.cargo-cyclonedx
 
