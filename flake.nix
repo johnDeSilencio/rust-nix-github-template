@@ -1,5 +1,5 @@
 {
-  description = "Nix-flake development environment for Rust";
+  description = "{{ description }}";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -46,7 +46,7 @@
           p: p.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml
         );
 
-        gitmoji-pre-commit = craneLib.buildPackage {
+	{{ project-name }} = craneLib.buildPackage {
           src = craneLib.cleanCargoSource (craneLib.path ./.);
 
           doCheck = true;
@@ -55,10 +55,10 @@
       in
       {
         checks = {
-          inherit gitmoji-pre-commit;
+          inherit {{ project-name }};
         };
 
-        packages.default = gitmoji-pre-commit;
+        packages.default = {{ project-name }};
 
         devShells.default = craneLib.devShell {
           # Inherit inputs from checks
@@ -68,7 +68,27 @@
             pkgs.clang
             pkgs.openssl
             pkgs.pkg-config
+
+            # Very fast x86 linker
             pkgs.wild
+
+            # For broken link detection
+            pkgs.lychee
+
+            # For faster pre-commit hooks
+            pkgs.prek
+
+            # A better 'make' for running build / development commands
+            pkgs.just
+
+            # For embedding build-related metadata into Rust binaries
+            pkgs.cargo-auditable
+
+            # For generating CycloneDX SBOMs from Cargo.lock files
+            pkgs.cargo-cyclonedx
+
+            # Checking for accidental semver breaking changes in Rust libraries
+            pkgs.cargo-semver-checks
           ];
         };
       }
