@@ -3,3 +3,6 @@ ignore = [
   ".direnv/",
   "target/",
 ]
+
+[placeholders]
+description = { prompt = "One-sentence project description" }
