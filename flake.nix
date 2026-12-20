@@ -46,7 +46,7 @@
           p: p.rust-bin.fromRustupToolchainFile ./rust-toolchain.toml
         );
 
-	{{ project-name }} = craneLib.buildPackage {
+        {{ project-name }} = craneLib.buildPackage {
           src = craneLib.cleanCargoSource (craneLib.path ./.);
 
           doCheck = true;
