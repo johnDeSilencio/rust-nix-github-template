@@ -4,11 +4,11 @@ version = "0.1.0"
 edition = "2024"
 
 [lib]
-name = "{{ project-name }}-lib"
+name = "{{ crate_name }}_lib"
 path = "src/lib.rs"
 
 [[bin]]
-name = "{{ project-name }}-bin"
+name = "{{ crate_name }}_bin"
 path = "src/bin.rs"
 
 [dependencies]
