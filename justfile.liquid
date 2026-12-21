@@ -45,3 +45,6 @@ broken-links:
 
 sbom:
         cargo cyclonedx --format json
+
+semver-checks:
+        cargo semver-checks --baseline-rev $(git rev-parse HEAD~1)
