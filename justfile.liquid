@@ -1,29 +1,29 @@
 build:
-	cargo auditable build
+        cargo auditable build
 
 build-release:
-	cargo auditable build --release
+        cargo auditable build --release
 
 clean:
-	cargo clean
+        cargo clean
 
 run:
-	cargo run
+        cargo run
 
 format:
-	cargo fmt
+        cargo fmt
 
 format-check:
-	cargo fmt --check
+        cargo fmt --check
 
 docs:
-	cargo doc --no-deps
+        cargo doc --no-deps
 
 lint:
-	cargo clippy
+        cargo clippy
 
 test:
-	cargo test
+        cargo test
 
 reproducible-build:
         echo "[*] Compiling release build #1 ..."
