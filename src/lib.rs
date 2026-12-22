@@ -15,13 +15,11 @@ mod tests {
             expected_ret_val: i32,
         }
 
-        let test_cases = vec![
-            TestCase {
-                a: 12,
-                b: 153,
-                expected_ret_val: 165,
-            },
-        ];
+        let test_cases = vec![TestCase {
+            a: 12,
+            b: 153,
+            expected_ret_val: 165,
+        }];
 
         for test_case in test_cases {
             // Act
