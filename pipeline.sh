@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -eu
+
 just build
 just build-release
 just reproducible-build
