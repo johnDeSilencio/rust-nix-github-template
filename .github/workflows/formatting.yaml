@@ -1,0 +1,32 @@
+name: Enforce Formatting
+
+on:
+  push:
+    branches:
+      - "feature/**"
+    paths:
+      - ".github/workflows/formatting.yaml"
+      - "**.md"
+      - "**.toml"
+      - "**.rs"
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - edited
+    paths:
+      - ".github/workflows/formatting.yaml"
+      - "**.md"
+      - "**.toml"
+      - "**.rs"
+
+jobs:
+  build:
+    name: Checking For formatting violations
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Formatting check
+        run: cargo fmt --all --check
