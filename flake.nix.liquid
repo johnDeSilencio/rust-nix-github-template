@@ -67,7 +67,10 @@
           packages = [
             pkgs.clang
             pkgs.openssl
-            pkgs.pkg-config
+	    pkgs.pkg-config
+
+	    # For uploads of compiled nix environment to cachix.org
+	    pkgs.cachix
 
             # Very fast x86 linker
             pkgs.wild
