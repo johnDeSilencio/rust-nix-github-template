@@ -35,3 +35,18 @@ jobs:
           name: xorcist
           authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
       - run: ./scripts/nix_run_pipeline.sh
+      - uses: actions/upload-artifact@v7.0.2
+        name: Upload release binary
+        with:
+          name: "{{ crate_name }}"
+          path: "./target/release/{{ crate_name }}_bin"
+      - uses: actions/upload-artifact@v7.0.2
+        name: Upload generated Rust documentation
+        with:
+          name: docs.zip
+          path: "./docs.zip"
+      - uses: actions/upload-artifact@v7.0.2
+        name: Archive Software Bill of Materials (SBOM)
+        with:
+          name: sbom.cdx.json
+          path: "./{{ crate_name }}.cdx.json"
