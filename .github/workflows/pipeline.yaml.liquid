@@ -40,13 +40,19 @@ jobs:
         with:
           name: "{{ crate_name }}_bin"
           path: "./target/release/{{ crate_name }}_bin"
+          # Don't compress file
+          archive: false
       - uses: actions/upload-artifact@v7.0.2
         name: Archive generated Rust documentation
         with:
           name: docs.zip
           path: "./docs.zip"
+          # Don't compress file
+          archive: false
       - uses: actions/upload-artifact@v7.0.2
         name: Archive Software Bill of Materials (SBOM)
         with:
           name: sbom.cdx.json
           path: "./{{ crate_name }}.cdx.json"
+          # Don't compress file
+          archive: false
