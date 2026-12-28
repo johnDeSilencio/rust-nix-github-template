@@ -33,7 +33,7 @@ jobs:
       - uses: cachix/cachix-action@v18.0.0
         with:
           name: xorcist
-          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+          authToken: "{% raw %}${{ secrets.CACHIX_AUTH_TOKEN }}{% endraw %}"
       - run: ./scripts/nix_run_pipeline.sh
       - uses: actions/upload-artifact@v7.0.2
         name: Archive release binary
