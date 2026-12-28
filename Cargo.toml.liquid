@@ -12,3 +12,21 @@ name = "{{ crate_name }}_bin"
 path = "src/bin.rs"
 
 [dependencies]
+
+[lints.clippy]
+# Source: YouTube, No Boilerplate "Rust: Don't Panic"
+# https://youtu.be/usRlRCNIOG0?si=WnelvVMPwgQl07cj&t=363
+pedantic = { level = "deny", priority = -1 }
+nursery = { level = "deny", priority = -1 }
+# Denying panics
+unwrap_used = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+arithmetic_side_effects = "deny"
+unreachable = "deny"
+unimplemented = "deny"
+unchecked_time_subtraction = "deny"
+panic_in_result_fn = "deny"
+panic = "deny"
+exit = "deny"
+as_conversions = "deny"
