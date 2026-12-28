@@ -18,6 +18,7 @@ format-check:
 
 docs:
         cargo doc --no-deps
+        ouch compress ./target/doc/ docs.zip
 
 lint:
         cargo clippy

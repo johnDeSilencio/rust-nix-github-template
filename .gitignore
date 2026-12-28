@@ -9,3 +9,6 @@ target/
 
 # Ignore generated SBOMs
 **.cdx.json
+
+# Ignore zip-file of generated documentation
+docs.zip
