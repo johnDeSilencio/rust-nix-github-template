@@ -14,7 +14,7 @@ path = "src/bin.rs"
 [dependencies]
 
 [profile.debug]
-opt-level = "0"
+opt-level = 0
 debug = "full"
 split-debuginfo = "unpacked"
 debug-assertions = "true"
@@ -26,7 +26,7 @@ codegen-units = 256
 trim-paths = "object"
 
 [profile.release]
-opt-level = "3"
+opt-level = 3
 debug = "limited"
 split-debuginfo = "unpacked"
 debug-assertions = "true"
