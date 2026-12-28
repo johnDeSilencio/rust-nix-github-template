@@ -21,44 +21,43 @@ path = "src/bin.rs"
 
 [dependencies]
 
-[profile.debug]
-opt-level = 0
-debug = "full"
-split-debuginfo = "unpacked"
-debug-assertions = true
-overflow-assertions = true
-lto = "off"
-panic = "unwind"
-incremental = true
-codegen-units = 256
-trim-paths = "object"
+# Source: YouTube, No Boilerplate "Rust: Don't Panic"
+# https://youtu.be/usRlRCNIOG0?si=WnelvVMPwgQl07cj&t=363
+[lints.clippy]
+arithmetic_side_effects = "deny"
+as_conversions = "deny"
+exit = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+nursery = { level = "deny", priority = -1 }
+panic = "deny"
+panic_in_result_fn = "deny"
+pedantic = { level = "deny", priority = -1 }
+unchecked_time_subtraction = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+unwrap_used = "deny"
 
 [profile.release]
 opt-level = 3
 debug = "limited"
 split-debuginfo = "unpacked"
 debug-assertions = true
-overflow-assertions = true
+overflow-checks = true
 lto = "fat"
 panic = "unwind"
 incremental = false
 codegen-units = 1
 trim-paths = "object"
 
-[lints.clippy]
-# Source: YouTube, No Boilerplate "Rust: Don't Panic"
-# https://youtu.be/usRlRCNIOG0?si=WnelvVMPwgQl07cj&t=363
-pedantic = { level = "deny", priority = -1 }
-nursery = { level = "deny", priority = -1 }
-# Denying panics
-unwrap_used = "deny"
-expect_used = "deny"
-indexing_slicing = "deny"
-arithmetic_side_effects = "deny"
-unreachable = "deny"
-unimplemented = "deny"
-unchecked_time_subtraction = "deny"
-panic_in_result_fn = "deny"
-panic = "deny"
-exit = "deny"
-as_conversions = "deny"
+[profile.debug]
+opt-level = 0
+debug = "full"
+split-debuginfo = "unpacked"
+debug-assertions = true
+overflow-checks = true
+lto = "off"
+panic = "unwind"
+incremental = true
+codegen-units = 256
+trim-paths = "object"
