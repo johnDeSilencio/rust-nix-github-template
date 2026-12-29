@@ -7,8 +7,8 @@ build-release:
 clean:
         cargo clean
 
-run:
-        cargo run
+run *ARGS:
+        cargo run {% raw %}{{ARGS}}{% endraw %}
 
 format:
         cargo fmt
